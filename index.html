@@ -7,9 +7,9 @@
 <title>MSD MOVIE HUB</title>
 
 <!-- ============================================================
-         POPUNDER / SOCIAL BAR 
+     POPUNDER ADSTERRA SCRIPT (Active kar diya hai)
      ============================================================ -->
-<!-- <script data-cfasync="false" src="https://aarems.org/1/1d9e91eee8ffe4b95de8a11cf6ca21ff"></script> -->
+<script data-cfasync="false" src="https://aarems.org/1/1d9e91eee8ffe4b95de8a11cf6ca21ff"></script>
 
 <style>
 :root{--bg:#14100c;--panel:#1d1712;--panel-2:#251e16;--ink:#f3e9db;--muted:#a08d78;--accent:#c8552a;--accent-soft:#e8946a;--line:#33281f;}
@@ -20,9 +20,12 @@ header{padding:14px 20px;display:flex;align-items:center;justify-content:space-b
 .brand{display:flex;align-items:center;gap:10px;font-size:clamp(18px,3.5vw,24px);font-weight:800;letter-spacing:1px;color:var(--ink);text-decoration:none;cursor:pointer;}
 .brand span{color:var(--accent);}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
-.tg-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:9px;transition:all .18s ease;box-shadow:0 4px 14px rgba(200,85,42,.35);white-space:nowrap;}
-.tg-btn:hover{background:var(--accent-soft);transform:translateY(-1px);}
+
+/* TG Button Blue Color Fix */
+.tg-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#229ED9;color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:9px;transition:all .18s ease;box-shadow:0 4px 14px rgba(34,158,217,.35);white-space:nowrap;}
+.tg-btn:hover{background:#1C8CC0;transform:translateY(-1px);}
 .tg-btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0;}
+
 .ad-slot{width:100%;padding:0 12px;min-height:60px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:8px;}
 .ad-slot>div{width:100%;max-width:900px;min-height:60px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:1px;background:var(--panel);}
 main{flex:1;display:flex;flex-direction:column;width:100%;max-width:1200px;margin:0 auto;padding:16px;min-height:0;}
@@ -32,7 +35,6 @@ main.player-view{max-width:100%;padding:10px 12px 14px;}
 .movie-card:hover:not(.disabled){border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px var(--accent);}
 .movie-card.disabled{cursor:not-allowed;opacity:.55;}
 
-/* THUMBNAIL FIX */
 .card-thumb{position:absolute;inset:0;background:linear-gradient(135deg,var(--panel-2),#1a1410);display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .card-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
 .card-thumb::before{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(20,16,12,0.95) 0%, rgba(20,16,12,0.2) 60%, rgba(20,16,12,0) 100%);z-index:1;pointer-events:none;}
@@ -85,21 +87,21 @@ footer a{color:var(--accent-soft);text-decoration:none;}
 
 <div class="ad-slot">
   <div id="adsterra-top">
-    <!-- ADSTERRA BANNER SCRIPT YAHAN PASTE KARO (Agar banner lagana ho toh) -->
+    <!-- Yahan Banner Ad script daal sakte ho future mein -->
     Advertisement
   </div>
 </div>
 
 <main id="app"></main>
 
-<!-- ============================================================
-     SOCIAL BAR ADSTERRA SCRIPT (Y)
-     ============================================================ -->
-<script data-cfasync="false" src="https://bancadeltempoidea.org/14/84cf2c10abe47afc62f9b8601e127030"></script>
-
 <footer>
   © 2026 MSD MOVIE HUB · <a href="https://t.me/MSD_movies7" target="_blank" rel="noopener">Telegram</a>
 </footer>
+
+<!-- ============================================================
+     SOCIAL BAR ADSTERRA SCRIPT (Yahan Shift kar diya hai)
+     ============================================================ -->
+<script data-cfasync="false" src="https://bancadeltempoidea.org/14/84cf2c10abe47afc62f9b8601e127030"></script>
 
 <script>
 /* ============================================================
@@ -143,14 +145,14 @@ const MOVIES = _raw === "ENC_PLACEHOLDER" ? [] : _d(_raw);
 const MOVIES_PLAIN = [
   { slug:'maatrubhumi', id:'ma', title:'MAATRUBHUMI', year:'2026', quality:'HD+', src:'https://geffe448mik.com//play/tt27610832', poster:'https://m.media-amazon.com/images/M/MV5BZjU3NDgxMDctOGMzZC00MGVmLWFhNjgtNjFhMDQ2YjAwZjVkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg' },
   { slug:'eetha', id:'ee', title:'EETHA', year:'2026', quality:'1080p', src:'https://geffe448mik.com//play/tt38840418', poster:'https://m.media-amazon.com/images/M/MV5BYjQ4MTlkZmItOTEzMi00ZjlmLWExYjctZWQwMzVjOTY1NjY5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg' },
-  { slug:'ramayana',      id:'ram',   title:'Ramayana',       year:'2026', quality:'HD',    src:'https://geffe448mik.com//play/tt27988879', poster:'https://m.media-amazon.com/images/M/MV5BMjE2YTgxZTQtZDc3NC00YjYwLTliODYtZTNhY2UwMjQwYmM0XkEyXkFqcGc@._V1_QL75_UX350_.jpg' },
-  { slug:'movie-4',       id:'m4',  title:'GADAR',        year:'2026', quality:'HD',    src:'', poster:'' },
-  { slug:'movie-5',       id:'m5',  title:'Movie 5',        year:'2026', quality:'HD',    src:'', poster:'' },
-  { slug:'movie-6',       id:'m6',  title:'Movie 6',        year:'2026', quality:'HD',    src:'', poster:'' },
-  { slug:'movie-7',       id:'m7',  title:'Movie 7',        year:'2026', quality:'HD',    src:'', poster:'' },
-  { slug:'movie-8',       id:'m8',  title:'Movie 8',        year:'2026', quality:'HD',    src:'', poster:'' },
-  { slug:'movie-9',       id:'m9',  title:'Movie 9',        year:'2026', quality:'HD',    src:'', poster:'' },
-  { slug:'movie-10',      id:'m10', title:'Movie 10',       year:'2026', quality:'HD',    src:'', poster:'' },
+  { slug:'ramayana', id:'ram', title:'Ramayana', year:'2026', quality:'HD', src:'https://geffe448mik.com//play/tt27988879', poster:'https://m.media-amazon.com/images/M/MV5BMjE2YTgxZTQtZDc3NC00YjYwLTliODYtZTNhY2UwMjQwYmM0XkEyXkFqcGc@._V1_QL75_UX350_.jpg' },
+  { slug:'movie-4', id:'m4', title:'GADAR', year:'2026', quality:'HD', src:'', poster:'' },
+  { slug:'movie-5', id:'m5', title:'Movie 5', year:'2026', quality:'HD', src:'', poster:'' },
+  { slug:'movie-6', id:'m6', title:'Movie 6', year:'2026', quality:'HD', src:'', poster:'' },
+  { slug:'movie-7', id:'m7', title:'Movie 7', year:'2026', quality:'HD', src:'', poster:'' },
+  { slug:'movie-8', id:'m8', title:'Movie 8', year:'2026', quality:'HD', src:'', poster:'' },
+  { slug:'movie-9', id:'m9', title:'Movie 9', year:'2026', quality:'HD', src:'', poster:'' },
+  { slug:'movie-10', id:'m10', title:'Movie 10', year:'2026', quality:'HD', src:'', poster:'' },
 ];
 
 const DB = MOVIES.length ? MOVIES : MOVIES_PLAIN;
