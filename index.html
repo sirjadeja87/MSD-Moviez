@@ -1029,6 +1029,96 @@ main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:24px 18px 70px}
   .server-pill{padding:7px 11px;font-size:10px}
   .form-row{grid-template-columns:1fr}
 }
+/* ===== PATCH CSS ===== */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Hero poster */
+.hero-slide{
+  background:#06060a;
+  background-size:auto;
+  background-position:initial;
+}
+.hero-slide::before{
+  content:'';position:absolute;inset:-30px;z-index:0;
+  background-image:var(--poster);
+  background-size:cover;background-position:center;
+  filter:blur(30px) brightness(.35) saturate(1.2);
+  transform:scale(1.2);
+}
+.hero-slide::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:var(--poster);
+  background-size:contain;background-repeat:no-repeat;
+  background-position:center top;
+}
+.hero-slide .hero-shade{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to top, rgba(5,5,8,.98) 0%, rgba(5,5,8,.78) 38%, rgba(5,5,8,.1) 100%);
+}
+.hero-slide .hero-content{position:relative;z-index:3;background:none}
+
+/* Detail big poster */
+.detail-hero{background:#06060a}
+.detail-poster-stage{
+  position:relative;height:clamp(380px,66vh,620px);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.detail-poster-stage::before{
+  content:'';position:absolute;inset:-30px;z-index:0;
+  background-image:var(--poster);
+  background-size:cover;background-position:center;
+  filter:blur(32px) brightness(.35) saturate(1.2);
+  transform:scale(1.2);
+}
+.detail-poster-stage::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background-image:var(--poster);
+  background-size:contain;background-repeat:no-repeat;
+  background-position:center top;
+}
+.detail-poster-stage .stage-fade{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom, transparent 55%, var(--panel) 100%);
+}
+.detail-inner{
+  position:relative;z-index:3;margin-top:0;
+  padding:0 26px 26px;display:block;
+}
+.detail-info{padding-top:0;min-width:0}
+@media(max-width:720px){
+  .detail-poster-stage{height:56vh;min-height:340px}
+  .detail-inner{padding:0 16px 18px}
+}
+
+/* Downloads */
+.dl-btn.downloading{opacity:.85;pointer-events:none}
+.dl-spin{
+  display:inline-block;width:12px;height:12px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  animation:spin .7s linear infinite;vertical-align:middle;margin-right:5px;
+}
+.dl-done{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:9px 13px;border-radius:10px;
+  background:rgba(61,220,132,.14);border:1px solid rgba(61,220,132,.45);
+  color:var(--ok);font-size:12px;font-weight:900;white-space:nowrap;
+}
+
+/* Admin */
+.adm-btn{
+  padding:7px 9px;border-radius:8px;background:var(--panel-3);
+  border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--ink);
+  transition:.15s;
+}
+.adm-btn:hover{border-color:var(--accent);color:var(--accent)}
+.adm-btn.edit{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.35);color:#67e8f9}
+.adm-btn.del{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4);color:#f87171}
+.dl-row{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:6px;margin-bottom:6px}
+@media(max-width:720px){
+  .dl-row{grid-template-columns:1fr 1fr;}
+  .dl-row input[data-dll]{grid-column:1 / -1}
+}
 </style>
 </head>
 <body data-theme="dark">
@@ -1169,8 +1259,7 @@ main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:24px 18px 70px}
 'use strict';
 
 /* ============================================================
-   1. MASTER LOGO SVG (Hexagon Film Reel + Play + Cyan Arcs)
-   Matches the Arena screenshot aesthetic!
+   1. MASTER LOGO SVG
    ============================================================ */
 var LOGO_SVG =
   '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">' +
@@ -1185,7 +1274,6 @@ var LOGO_SVG =
         '<stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>' +
       '</linearGradient>' +
     '</defs>' +
-    /* Outer cyan spinning arcs */
     '<g class="arc-spin">' +
       '<path d="M60 8 A52 52 0 0 1 108 42" stroke="url(#lgC)" stroke-width="3.5" stroke-linecap="round"/>' +
       '<path d="M112 72 A52 52 0 0 1 88 106" stroke="url(#lgC)" stroke-width="3.5" stroke-linecap="round"/>' +
@@ -1193,24 +1281,18 @@ var LOGO_SVG =
     '<g class="arc-spin-rev">' +
       '<path d="M24 104 A52 52 0 0 1 10 56" stroke="url(#lgC)" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>' +
     '</g>' +
-    /* Outer Hexagon */
     '<polygon points="60,10 102,34 102,86 60,110 18,86 18,34" fill="rgba(10,10,16,0.85)" stroke="url(#lgO)" stroke-width="4.5" stroke-linejoin="round"/>' +
-    /* Inner Hexagon Ring */
     '<polygon points="60,22 91,40 91,80 60,98 29,80 29,40" fill="none" stroke="url(#lgO)" stroke-width="1.6" opacity="0.65"/>' +
-    /* Film Reel Circle */
     '<circle cx="60" cy="60" r="24" fill="url(#lgO)" opacity="0.18" stroke="url(#lgO)" stroke-width="2"/>' +
-    /* 5 Reel Holes */
     '<circle cx="60" cy="42" r="4.5" fill="url(#lgO)"/>' +
     '<circle cx="76" cy="53" r="4.5" fill="url(#lgO)"/>' +
     '<circle cx="70" cy="72" r="4.5" fill="url(#lgO)"/>' +
     '<circle cx="50" cy="72" r="4.5" fill="url(#lgO)"/>' +
     '<circle cx="44" cy="53" r="4.5" fill="url(#lgO)"/>' +
-    /* Center Play Circle + Triangle */
     '<circle cx="60" cy="60" r="14" fill="#0a0a0f" stroke="url(#lgO)" stroke-width="1.8"/>' +
     '<polygon points="56,53 56,67 69,60" fill="#ffffff"/>' +
   '</svg>';
 
-/* Inject logo everywhere [data-logo] exists + topbar/banner */
 function getLogoSVG(cls){
   return '<div class="logo-box ' + (cls || '') + '">' + LOGO_SVG + '</div>';
 }
@@ -1239,7 +1321,8 @@ var K = {
   autoplay: 'msd_autoplay',
   showControls: 'msd_showcontrols',
   rememberZoom: 'msd_rememberzoom',
-  autoHide: 'msd_autohide'
+  autoHide: 'msd_autohide',
+  downloads: 'msd_downloads'
 };
 
 /* ============================================================
@@ -1250,7 +1333,7 @@ var FALLBACK_DATA = window.MSD_MOVIES || [];
 var DataManager = {
   getAll: function(){
     var custom = store.get(K.customMovies, null);
-    if(custom && Array.isArray(custom) && custom.length) return custom;
+    if(custom && Array.isArray(custom)) return custom.slice();
     return (window.MSD_MOVIES && window.MSD_MOVIES.length) ? window.MSD_MOVIES.slice() : FALLBACK_DATA.slice();
   },
   saveAll: function(movies){ store.set(K.customMovies, movies); },
@@ -1279,6 +1362,10 @@ function getTrending(){
 function getFeatured(){
   return getTrending().filter(function(m){ return m.featured; });
 }
+function reassignPriorities(list){
+  var n = list.length;
+  list.forEach(function(m, i){ m.priority = (n - i) * 10; });
+}
 
 /* ============================================================
    4. STATE
@@ -1293,6 +1380,9 @@ var state = {
   heroIdx: 0,
   heroTimer: null,
   player: null,
+  adminUnlocked: false,
+  editingSlug: null,
+  dlModalSlug: null,
   settings: {
     autoplay: store.get(K.autoplay, true),
     showControls: store.get(K.showControls, true),
@@ -1320,6 +1410,22 @@ function fmtTime(s){
   var sec = Math.floor(s % 60);
   return m + ':' + pad(sec);
 }
+function slugify(s){
+  return String(s).toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || ('movie-' + Date.now());
+}
+function parseLines(text, mapper){
+  var out = [];
+  String(text || '').split('\n').forEach(function(line){
+    line = line.trim();
+    if(!line) return;
+    var parts = line.split('|').map(function(x){ return x.trim(); });
+    var r = mapper(parts);
+    if(r) out.push(r);
+  });
+  return out;
+}
 
 var toastTimer;
 function toast(msg, ms){
@@ -1344,7 +1450,7 @@ function applyTheme(t){
 applyTheme(store.get(K.theme, 'dark'));
 
 /* ============================================================
-   7. WATCHLIST & RECENT
+   7. WATCHLIST, RECENT & DOWNLOADS
    ============================================================ */
 function getRecent(){ return store.get(K.recent, []); }
 function getWatch(){ return store.get(K.watch, []); }
@@ -1376,6 +1482,18 @@ function updateBadges(){
   var bw = document.getElementById('badgeWatch');
   if(br){ br.textContent = r; br.style.display = r ? '' : 'none'; }
   if(bw){ bw.textContent = w; bw.style.display = w ? '' : 'none'; }
+}
+
+function getDownloaded(){ return store.get(K.downloads, {}); }
+function isDownloaded(slug, quality){
+  var d = getDownloaded();
+  return !!(d[slug] && d[slug][quality]);
+}
+function markDownloaded(slug, quality){
+  var d = getDownloaded();
+  if(!d[slug]) d[slug] = {};
+  d[slug][quality] = Date.now();
+  store.set(K.downloads, d);
 }
 
 /* ============================================================
@@ -1547,7 +1665,6 @@ function renderHome(){
   refreshMovies();
 
   var movies = getTrending();
-  var featured = getFeatured();
   var total = movies.length;
   var hdCount = movies.filter(function(m){ return /HD|1080|4K/i.test(m.quality || ''); }).length;
 
@@ -1710,8 +1827,10 @@ function renderHomeContent(){
 function heroHTML(featured){
   var html = '<div class="hero" id="hero">';
   featured.forEach(function(m, i){
+    var poster = m.poster || m.backdrop || '';
     html +=
-      '<div class="hero-slide ' + (i === 0 ? 'active' : '') + '" data-slug="' + esc(m.slug) + '" style="background-image:url(\'' + esc(m.backdrop || m.poster || '') + '\')">' +
+      '<div class="hero-slide ' + (i === 0 ? 'active' : '') + '" data-slug="' + esc(m.slug) + '" style="--poster:url(\'' + esc(poster) + '\')">' +
+        '<div class="hero-shade"></div>' +
         '<div class="hero-content">' +
           '<div class="hero-badge">👑 ' + (i === 0 ? 'Trending #1' : 'Featured') + '</div>' +
           '<h2 class="hero-title">' + esc(m.title) + '</h2>' +
@@ -1744,7 +1863,7 @@ function heroHTML(featured){
 }
 
 function initHero(featured){
-  if(featured.length <= 1) return;
+  if(!featured.length) return;
   clearInterval(state.heroTimer);
   var slides = $$('.hero-slide');
   var dots = $$('.hero-dots button');
@@ -1773,16 +1892,17 @@ function initHero(featured){
       navigate('movie/' + encodeURIComponent(s.dataset.slug));
     });
   });
-  dots.forEach(function(d){
-    d.addEventListener('click', function(e){
-      e.stopPropagation();
-      go(parseInt(d.dataset.idx, 10));
+  if(featured.length > 1){
+    dots.forEach(function(d){
+      d.addEventListener('click', function(e){
+        e.stopPropagation();
+        go(parseInt(d.dataset.idx, 10));
+      });
     });
-  });
-
-  state.heroTimer = setInterval(function(){
-    go((state.heroIdx + 1) % featured.length);
-  }, 4500);
+    state.heroTimer = setInterval(function(){
+      go((state.heroIdx + 1) % featured.length);
+    }, 4500);
+  }
 }
 
 /* ============================================================
@@ -1824,7 +1944,7 @@ function bindBackTop(){
 }
 
 /* ============================================================
-   13. DETAIL PAGE
+   13. DETAIL PAGE (BIG POSTER)
    ============================================================ */
 function renderDetail(){
   document.body.style.overflow = '';
@@ -1837,16 +1957,16 @@ function renderDetail(){
   }
 
   var fav = isWatch(movie.slug);
+  var poster = movie.poster || movie.backdrop || '';
 
   app.innerHTML =
     topbarHTML({ subtitle: 'Movie Details', showBack: true, showSearch: false }) +
     '<main class="detail-page">' +
       '<div class="detail-hero">' +
-        '<div class="detail-backdrop" style="background-image:url(\'' + esc(movie.backdrop || movie.poster || '') + '\')"></div>' +
+        '<div class="detail-poster-stage" style="--poster:url(\'' + esc(poster) + '\')">' +
+          '<div class="stage-fade"></div>' +
+        '</div>' +
         '<div class="detail-inner">' +
-          '<div class="detail-poster">' +
-            '<img src="' + esc(movie.poster || '') + '" alt="' + esc(movie.title) + '">' +
-          '</div>' +
           '<div class="detail-info">' +
             '<h1 class="detail-title">' + esc(movie.title) + '</h1>' +
             (movie.subtitle ? '<div class="detail-sub">' + esc(movie.subtitle) + '</div>' : '') +
@@ -1952,12 +2072,11 @@ function renderDetailTab(movie, tab){
 }
 
 /* ============================================================
-   14. DOWNLOAD SYSTEM (100% WORKING)
+   14. DOWNLOAD SYSTEM (LOCAL TRACKING + ✓)
    ============================================================ */
 function buildDownloadListHTML(movie){
   var items = (movie.download || []).slice();
 
-  /* Agar sources (direct MP4) hain aur download list khali hai, toh auto-add */
   if(!items.length && movie.sources && movie.sources.length){
     items = movie.sources.map(function(s){
       return { quality: s.quality || 'Direct MP4', size: 'Direct File', link: s.url, note: 'Direct Download' };
@@ -1967,23 +2086,29 @@ function buildDownloadListHTML(movie){
   if(!items.length){
     return (
       '<div style="padding:20px;text-align:center;background:var(--panel-2);border-radius:14px;border:1px solid var(--line)">' +
-        '<p style="font-size:13px;color:var(--muted);margin-bottom:12px">No direct download links stored yet.</p>' +
-        '<a class="btn btn-primary" href="https://t.me/MSD_movies7" target="_blank" rel="noopener">Request File on Telegram</a>' +
+        '<p style="font-size:13px;color:var(--muted)">No direct download links added yet.</p>' +
+        '<p style="font-size:11px;color:var(--muted);margin-top:4px">Admin panel se direct links add karo.</p>' +
       '</div>'
     );
   }
 
   var html = items.map(function(d){
+    var quality = d.quality || 'HD';
+    var done = isDownloaded(movie.slug, quality);
+    var link = d.link || '';
     return (
       '<div class="dl-option">' +
         '<div>' +
-          '<b>' + esc(d.quality || 'HD') + '</b>' +
+          '<b>' + esc(quality) + '</b>' +
           '<span>' + esc(d.size || '') + (d.note ? ' · ' + esc(d.note) : '') + '</span>' +
         '</div>' +
-        '<a class="dl-btn" href="' + esc(d.link || 'https://t.me/MSD_movies7') + '" target="_blank" rel="noopener" download>' +
-          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
-          ' DOWNLOAD' +
-        '</a>' +
+        (done
+          ? '<span class="dl-done">✓ Downloaded</span>'
+          : '<button type="button" class="dl-btn" data-dl-slug="' + esc(movie.slug) + '" data-dl-quality="' + esc(quality) + '" data-dl-url="' + esc(link) + '">' +
+              '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
+              ' DOWNLOAD' +
+            '</button>'
+        ) +
       '</div>'
     );
   }).join('');
@@ -1991,19 +2116,71 @@ function buildDownloadListHTML(movie){
   html +=
     '<div class="dl-note-box">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' +
-      '<div>Direct MP4 button seedha file download karega. Telegram buttons @MSD_movies7 channel file open karenge.</div>' +
+      '<div>Download button file ko browser me download karega. Downloaded items ✓ mark ho jayenge aur locally save rahenge.</div>' +
     '</div>';
 
   return html;
 }
 
 function openDownloadModal(movie){
+  state.dlModalSlug = movie.slug;
   var t = $('#dlTitle');
   var box = $('#dlOptions');
   if(t) t.textContent = 'Download — ' + movie.title;
   if(box) box.innerHTML = buildDownloadListHTML(movie);
   var m = $('#downloadModal');
   if(m) m.classList.add('open');
+}
+
+function refreshDownloadViews(slug){
+  var movie = getBySlug(slug);
+  if(!movie) return;
+
+  var modal = document.getElementById('downloadModal');
+  var dlBox = document.getElementById('dlOptions');
+  if(modal && modal.classList.contains('open') && state.dlModalSlug === slug && dlBox){
+    dlBox.innerHTML = buildDownloadListHTML(movie);
+  }
+
+  if(state.page === 'detail' && state.slug === slug){
+    var activeTab = document.querySelector('.detail-tab.active');
+    if(activeTab && activeTab.dataset.tab === 'download'){
+      var box = document.getElementById('detailTabContent');
+      if(box) box.innerHTML = buildDownloadListHTML(movie);
+    }
+  }
+}
+
+function startDownload(btn){
+  var slug = btn.dataset.dlSlug;
+  var quality = btn.dataset.dlQuality;
+  var url = btn.dataset.dlUrl;
+  if(isDownloaded(slug, quality)){ toast('Already downloaded ✓'); return; }
+  if(!url){ toast('Download link missing'); return; }
+  if(/t\.me|telegram\.me/i.test(url)){
+    toast('Direct file link nahi hai — Admin se edit karke direct URL daalo');
+    return;
+  }
+
+  btn.classList.add('downloading');
+  btn.innerHTML = '<span class="dl-spin"></span> Downloading…';
+
+  var a = document.createElement('a');
+  a.href = url;
+  var fname = url.split('/').pop().split('?')[0] || (slug + '-' + quality + '.mp4');
+  try { fname = decodeURIComponent(fname); } catch(e){}
+  a.download = fname;
+  a.rel = 'noopener';
+  a.target = '_blank';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(function(){
+    markDownloaded(slug, quality);
+    refreshDownloadViews(slug);
+    toast('Downloaded ✓');
+  }, 1500);
 }
 
 /* ============================================================
@@ -2021,12 +2198,10 @@ function renderPlayer(){
   document.body.style.overflow = 'hidden';
   addRecent(movie.slug);
 
-  /* Detect mode: direct video (sources) vs iframe embed */
   var sourceList = (movie.sources && movie.sources.length) ? movie.sources : [];
   var embedList = (movie.embed && movie.embed.length) ? movie.embed : [];
   var mode = sourceList.length ? 'video' : 'iframe';
 
-  /* Default zoom */
   var savedZoom = state.settings.rememberZoom ? store.get('msd_zoom_' + movie.slug, 1) : 1;
   if(typeof savedZoom !== 'number' || !isFinite(savedZoom)) savedZoom = 1;
 
@@ -2182,7 +2357,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     }
   }
 
-  /* Quality / Server select */
   var qsel = $('#qualitySelect');
   if(qsel){
     qsel.addEventListener('change', function(){
@@ -2200,7 +2374,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     });
   }
 
-  /* Server pills */
   $$('.server-pill').forEach(function(pill){
     pill.addEventListener('click', function(){
       var idx = parseInt(pill.dataset.server, 10);
@@ -2214,18 +2387,14 @@ function setupPlayer(movie, mode, embedList, sourceList){
     });
   });
 
-  /* Back */
   $('#backBtn') && $('#backBtn').addEventListener('click', function(){
     navigate('movie/' + encodeURIComponent(movie.slug));
   });
 
-  /* Download */
   $('#dlBtn') && $('#dlBtn').addEventListener('click', function(){ openDownloadModal(movie); });
 
-  /* Fullscreen */
   $('#fullBtn') && $('#fullBtn').addEventListener('click', function(){ toggleFullscreen(stage); });
 
-  /* Play/Pause */
   var playBtn = $('#playBtn');
   var playIcon = $('#playIcon');
   function setPlayIcon(playing){
@@ -2250,7 +2419,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     video.addEventListener('pause', function(){ setPlayIcon(false); });
   }
 
-  /* Skip ±10s */
   $('#back10') && $('#back10').addEventListener('click', function(){
     if(mode === 'video' && video) video.currentTime = Math.max(0, video.currentTime - 10);
     else toast('Seek works in Direct MP4 mode');
@@ -2262,7 +2430,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     flashCenter('fwd');
   });
 
-  /* Mute */
   var muteBtn = $('#muteBtn');
   if(muteBtn) muteBtn.addEventListener('click', function(){
     if(mode === 'video' && video){
@@ -2273,7 +2440,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     }
   });
 
-  /* Seek bar */
   var track = $('#seekTrack');
   var fill = $('#seekFill');
   var thumb = $('#seekThumb');
@@ -2299,7 +2465,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     video.currentTime = pct * video.duration;
   });
 
-  /* Zoom */
   function setZoom(z){
     z = Math.max(0.5, Math.min(2.5, Math.round(z * 10) / 10));
     p.zoom = z;
@@ -2312,12 +2477,10 @@ function setupPlayer(movie, mode, embedList, sourceList){
   $('#zoomIn') && $('#zoomIn').addEventListener('click', function(){ setZoom(p.zoom + 0.1); });
   $('#zoomOut') && $('#zoomOut').addEventListener('click', function(){ setZoom(p.zoom - 0.1); });
 
-  /* Settings gear */
   $('#settingsPlayerBtn') && $('#settingsPlayerBtn').addEventListener('click', function(){
     $('#settingsModal') && $('#settingsModal').classList.add('open');
   });
 
-  /* Tap-to-hide & Auto-hide controls */
   var shield = $('#tapShield');
   var head = $('#playerHead');
   var controls = $('#playerControls');
@@ -2353,7 +2516,6 @@ function setupPlayer(movie, mode, embedList, sourceList){
     setControls(true);
   });
 
-  /* Keyboard shortcuts */
   function keyHandler(e){
     if(state.page !== 'player') return;
     if(e.key === ' ' || e.key === 'k'){ e.preventDefault(); togglePlay(); }
@@ -2394,16 +2556,83 @@ function toggleFullscreen(el){
 }
 
 /* ============================================================
-   16. ADMIN PANEL
+   16. ADMIN PANEL (PASSWORD + ADD/EDIT + REORDER)
    ============================================================ */
+var ADMIN_PASS = 'msd2026';
+
 function openAdminModal(){
-  var m = $('#adminModal');
+  closeDrawer();
+  if(state.adminUnlocked){ showAdminModal(); return; }
+  showAdminAuth();
+}
+
+function showAdminModal(){
+  closeDrawer();
+  var m = document.getElementById('adminModal');
   if(m) m.classList.add('open');
+  ensureAdminTabs();
+  state.editingSlug = null;
+  $$('#adminModal .admin-tab').forEach(function(t){
+    t.classList.toggle('active', t.dataset.tab === 'list');
+  });
   renderAdminTab('list');
 }
 
+function ensureAdminTabs(){
+  var tabs = document.querySelector('#adminModal .admin-tabs');
+  if(!tabs) return;
+  if(!tabs.querySelector('[data-tab="add"]')){
+    tabs.innerHTML =
+      '<button class="admin-tab active" data-tab="list">Movie List</button>' +
+      '<button class="admin-tab" data-tab="add">+ Add Movie</button>' +
+      '<button class="admin-tab" data-tab="io">Import / Export JSON</button>';
+  }
+}
+
+function showAdminAuth(){
+  var old = document.getElementById('adminAuth');
+  if(old) old.remove();
+  var ov = document.createElement('div');
+  ov.className = 'modal-overlay open';
+  ov.id = 'adminAuth';
+  ov.innerHTML =
+    '<div class="modal" style="max-width:380px">' +
+      '<div class="modal-head"><h3>Admin Login</h3><button class="modal-close" id="authClose">✕</button></div>' +
+      '<div class="form-group"><label class="form-label">Password</label>' +
+        '<input class="form-input" type="password" id="adminPass" placeholder="Enter admin password" autocomplete="off"></div>' +
+      '<div id="authErr" style="color:#f87171;font-size:12px;margin-bottom:10px;display:none">Galat password</div>' +
+      '<button class="btn btn-primary" id="authSubmit" style="width:100%">Unlock Admin</button>' +
+    '</div>';
+  document.body.appendChild(ov);
+  var input = ov.querySelector('#adminPass');
+  setTimeout(function(){ input.focus(); }, 50);
+  function submit(){
+    if(input.value === ADMIN_PASS){
+      state.adminUnlocked = true;
+      ov.remove();
+      showAdminModal();
+      toast('Admin unlocked');
+    } else {
+      var err = ov.querySelector('#authErr');
+      if(err) err.style.display = 'block';
+      input.value = '';
+      input.focus();
+    }
+  }
+  ov.querySelector('#authSubmit').addEventListener('click', submit);
+  input.addEventListener('keydown', function(e){ if(e.key === 'Enter') submit(); });
+  ov.querySelector('#authClose').addEventListener('click', function(){ ov.remove(); });
+}
+
+function switchAdminTab(tab){
+  $$('#adminModal .admin-tab').forEach(function(t){
+    t.classList.toggle('active', t.dataset.tab === tab);
+  });
+  renderAdminTab(tab);
+}
+
 function renderAdminTab(tab){
-  var body = $('#adminBody');
+  var body = document.getElementById('adminBody');
   if(!body) return;
 
   if(tab === 'list'){
@@ -2411,28 +2640,26 @@ function renderAdminTab(tab){
     var html = '<div style="display:flex;flex-direction:column;gap:9px">';
     movies.forEach(function(m){
       html +=
-        '<div style="display:flex;align-items:center;gap:12px;padding:11px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line)">' +
-          '<div style="width:44px;height:62px;border-radius:8px;background:var(--panel-3) center/cover;background-image:url(\'' + esc(m.poster||'') + '\')"></div>' +
-          '<div style="flex:1;min-width:0">' +
-            '<div style="font-size:13px;font-weight:800">' + esc(m.title) + '</div>' +
-            '<div style="font-size:10px;color:var(--muted)">' + esc(m.year||'') + ' · ' + esc(m.lang||'') + ' · ' + esc(m.quality||'') + ' · Priority ' + (m.priority||0) + '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);flex-wrap:wrap">' +
+          '<div style="width:42px;height:60px;border-radius:8px;background:var(--panel-3) center/cover;background-image:url(\'' + esc(m.poster||'') + '\')"></div>' +
+          '<div style="flex:1;min-width:120px">' +
+            '<div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.title) + '</div>' +
+            '<div style="font-size:10px;color:var(--muted)">' + esc(m.year||'') + ' · ' + esc(m.lang||'') + ' · P' + (m.priority||0) + '</div>' +
           '</div>' +
-          '<button data-del="' + esc(m.slug) + '" style="padding:7px 11px;border-radius:8px;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.4);color:#f87171;font-size:11px;font-weight:800">Delete</button>' +
+          '<div style="display:flex;gap:5px;flex-shrink:0;margin-left:auto">' +
+            '<button class="adm-btn" data-move="top" data-slug="' + esc(m.slug) + '" title="Move to Top">⤒</button>' +
+            '<button class="adm-btn" data-move="up" data-slug="' + esc(m.slug) + '" title="Move Up">↑</button>' +
+            '<button class="adm-btn" data-move="down" data-slug="' + esc(m.slug) + '" title="Move Down">↓</button>' +
+            '<button class="adm-btn edit" data-edit="' + esc(m.slug) + '">Edit</button>' +
+            '<button class="adm-btn del" data-del="' + esc(m.slug) + '">Del</button>' +
+          '</div>' +
         '</div>';
     });
     html += '</div>';
     html += '<button class="btn btn-primary" id="resetDefaultBtn" style="margin-top:14px;width:100%">Reset to Original data.js</button>';
     body.innerHTML = html;
 
-    $$('[data-del]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        DataManager.remove(btn.dataset.del);
-        refreshMovies();
-        renderAdminTab('list');
-        toast('Removed: ' + btn.dataset.del);
-      });
-    });
-    var rb = $('#resetDefaultBtn');
+    var rb = document.getElementById('resetDefaultBtn');
     if(rb) rb.addEventListener('click', function(){
       DataManager.reset();
       refreshMovies();
@@ -2440,13 +2667,245 @@ function renderAdminTab(tab){
       toast('Reset to default data.js');
     });
 
+  } else if(tab === 'add'){
+    var movie = state.editingSlug ? getBySlug(state.editingSlug) : null;
+    body.innerHTML = movieFormHTML(movie);
+    bindMovieForm();
+
   } else if(tab === 'io'){
     body.innerHTML =
       '<div class="form-group">' +
-        '<label class="form-label">Current Movies JSON (Copy & save in data.js)</label>' +
-        '<textarea class="form-textarea" rows="12" readonly>' + esc(JSON.stringify(DataManager.getAll(), null, 2)) + '</textarea>' +
-      '</div>';
+        '<label class="form-label">Movies JSON (editable)</label>' +
+        '<textarea class="form-textarea" id="ioJson" rows="14">' + esc(JSON.stringify(DataManager.getAll(), null, 2)) + '</textarea>' +
+      '</div>' +
+      '<button class="btn btn-primary" id="ioImport">Import JSON</button>';
+    var imp = document.getElementById('ioImport');
+    if(imp) imp.addEventListener('click', function(){
+      try {
+        var arr = JSON.parse(document.getElementById('ioJson').value);
+        if(!Array.isArray(arr)) throw new Error('Array expected');
+        DataManager.saveAll(arr);
+        refreshMovies();
+        toast('Imported ' + arr.length + ' movies');
+        switchAdminTab('list');
+      } catch(e){
+        toast('Invalid JSON: ' + e.message);
+      }
+    });
   }
+}
+
+function fieldHTML(label, id, val, type){
+  return '<div class="form-group"><label class="form-label">' + label + '</label>' +
+    '<input class="form-input" type="' + (type || 'text') + '" id="' + id + '" value="' + esc(val == null ? '' : val) + '"></div>';
+}
+
+function dlRowHTML(d){
+  d = d || {};
+  return '<div class="dl-row">' +
+    '<input class="form-input" placeholder="Quality" data-dlq value="' + esc(d.quality || '') + '">' +
+    '<input class="form-input" placeholder="Size" data-dls value="' + esc(d.size || '') + '">' +
+    '<input class="form-input" placeholder="Direct Link" data-dll value="' + esc(d.link || '') + '">' +
+    '<button type="button" class="btn btn-ghost" data-dlrm style="padding:8px 10px">✕</button>' +
+  '</div>';
+}
+
+function movieFormHTML(m){
+  m = m || {};
+  var dl = (m.download && m.download.length) ? m.download : [{}];
+  var dlRows = dl.map(function(d){ return dlRowHTML(d); }).join('');
+  var embedText = (m.embed || []).map(function(e){ return (e.name || '') + ' | ' + (e.url || ''); }).join('\n');
+  var sourceText = (m.sources || []).map(function(s){ return (s.quality || '') + ' | ' + (s.url || ''); }).join('\n');
+  var castText = (m.cast || []).map(function(c){ return (c.name || '') + ' | ' + (c.role || ''); }).join('\n');
+  var crew = m.crew || {};
+  var slugField = state.editingSlug
+    ? '<div class="form-group"><label class="form-label">Slug</label><input class="form-input" id="mSlug" value="' + esc(m.slug || '') + '" readonly style="opacity:.6"></div>'
+    : fieldHTML('Slug (optional)', 'mSlug', m.slug || '');
+
+  return '<form id="movieForm">' +
+    '<div class="form-row">' +
+      fieldHTML('Title *', 'mTitle', m.title || '') +
+      fieldHTML('Subtitle', 'mSubtitle', m.subtitle || '') +
+    '</div>' +
+    '<div class="form-row">' +
+      slugField +
+      fieldHTML('Year', 'mYear', m.year || '2026') +
+    '</div>' +
+    '<div class="form-row">' +
+      fieldHTML('Language', 'mLang', m.lang || 'Hindi') +
+      fieldHTML('Quality', 'mQuality', m.quality || 'HD') +
+    '</div>' +
+    '<div class="form-row">' +
+      fieldHTML('Audio', 'mAudio', m.audio || '') +
+      fieldHTML('Runtime', 'mRuntime', m.runtime || '') +
+    '</div>' +
+    '<div class="form-row">' +
+      fieldHTML('Rating', 'mRating', m.rating || '') +
+      fieldHTML('Votes', 'mVotes', m.votes || '') +
+    '</div>' +
+    '<div class="form-row">' +
+      fieldHTML('Genre', 'mGenre', m.genre || '') +
+      fieldHTML('Priority (higher = top)', 'mPriority', m.priority || 10, 'number') +
+    '</div>' +
+    '<div class="form-group"><label class="form-label">Synopsis / Description</label>' +
+      '<textarea class="form-textarea" id="mSynopsis" rows="3">' + esc(m.synopsis || '') + '</textarea></div>' +
+    '<div class="form-group"><label class="form-label">Poster URL *</label>' +
+      '<input class="form-input" id="mPoster" value="' + esc(m.poster || '') + '"></div>' +
+    '<div class="form-group"><label class="form-label">Backdrop URL (optional)</label>' +
+      '<input class="form-input" id="mBackdrop" value="' + esc(m.backdrop || '') + '"></div>' +
+    '<div class="form-group"><label class="form-label">Featured (Hero slide)</label>' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" id="mFeatured" ' + (m.featured ? 'checked' : '') + '> Show in Hero</label></div>' +
+    '<div class="form-group"><label class="form-label">Embed Servers (one per line: name | url)</label>' +
+      '<textarea class="form-textarea" id="mEmbed" rows="3">' + esc(embedText) + '</textarea></div>' +
+    '<div class="form-group"><label class="form-label">Direct Video Sources (one per line: quality | url)</label>' +
+      '<textarea class="form-textarea" id="mSources" rows="2">' + esc(sourceText) + '</textarea></div>' +
+    '<div class="form-group"><label class="form-label">Download Links</label>' +
+      '<div id="dlRows">' + dlRows + '</div>' +
+      '<button type="button" class="btn btn-ghost" id="addDlRow" style="margin-top:6px;padding:8px 12px;font-size:11px">+ Add Download Link</button>' +
+    '</div>' +
+    '<div class="form-group"><label class="form-label">Cast (one per line: name | role)</label>' +
+      '<textarea class="form-textarea" id="mCast" rows="3">' + esc(castText) + '</textarea></div>' +
+    '<div class="form-row">' +
+      fieldHTML('Director', 'mDirector', crew.director || '') +
+      fieldHTML('Producer', 'mProducer', crew.producer || '') +
+    '</div>' +
+    fieldHTML('Music', 'mMusic', crew.music || '') +
+    fieldHTML('Tags (comma separated)', 'mTags', (m.tags || []).join(', ')) +
+    '<div style="display:flex;gap:10px;margin-top:16px">' +
+      '<button type="submit" class="btn btn-primary" style="flex:1">' + (state.editingSlug ? 'Save Changes' : 'Add Movie') + '</button>' +
+      '<button type="button" class="btn btn-ghost" id="cancelForm">Cancel</button>' +
+    '</div>' +
+  '</form>';
+}
+
+function bindMovieForm(){
+  var form = document.getElementById('movieForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    saveMovieForm();
+  });
+  var cancel = document.getElementById('cancelForm');
+  if(cancel) cancel.addEventListener('click', function(){
+    state.editingSlug = null;
+    switchAdminTab('list');
+  });
+  var add = document.getElementById('addDlRow');
+  if(add) add.addEventListener('click', function(){
+    var box = document.getElementById('dlRows');
+    if(box) box.insertAdjacentHTML('beforeend', dlRowHTML({}));
+  });
+  var rows = document.getElementById('dlRows');
+  if(rows) rows.addEventListener('click', function(e){
+    var rm = e.target.closest('[data-dlrm]');
+    if(rm){ var r = rm.closest('.dl-row'); if(r) r.remove(); }
+  });
+}
+
+function formVal(id){
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function saveMovieForm(){
+  var title = formVal('mTitle');
+  if(!title){ toast('Title required'); return; }
+  var isEdit = !!state.editingSlug;
+  var slugInput = formVal('mSlug');
+  var slug = state.editingSlug || slugInput || slugify(title);
+  var list = DataManager.getAll();
+
+  if(!isEdit){
+    var base = slug, n = 2;
+    while(list.some(function(x){ return x.slug === slug; })){
+      slug = base + '-' + n; n++;
+    }
+  }
+
+  var dl = [];
+  $$('#dlRows .dl-row').forEach(function(row){
+    var q = (row.querySelector('[data-dlq]') || {}).value || '';
+    var s = (row.querySelector('[data-dls]') || {}).value || '';
+    var l = (row.querySelector('[data-dll]') || {}).value || '';
+    q = q.trim(); s = s.trim(); l = l.trim();
+    if(q || l) dl.push({ quality: q || 'HD', size: s, link: l, note: '' });
+  });
+
+  var embed = parseLines(formVal('mEmbed'), function(p){
+    if(p.length < 2 || !p[1]) return null;
+    return { name: p[0] || 'Server', url: p[1] };
+  });
+  var sources = parseLines(formVal('mSources'), function(p){
+    if(p.length < 2 || !p[1]) return null;
+    return { quality: p[0] || 'Direct MP4', url: p[1] };
+  });
+  var cast = parseLines(formVal('mCast'), function(p){
+    if(!p[0]) return null;
+    return { name: p[0], role: p[1] || '' };
+  });
+  var tags = formVal('mTags').split(',').map(function(t){ return t.trim(); }).filter(Boolean);
+
+  var oldMovie = isEdit ? (getBySlug(state.editingSlug) || {}) : {};
+  var movie = {
+    slug: slug,
+    id: oldMovie.id || slug,
+    title: title,
+    subtitle: formVal('mSubtitle'),
+    year: formVal('mYear') || '2026',
+    lang: formVal('mLang') || 'Hindi',
+    quality: formVal('mQuality') || 'HD',
+    audio: formVal('mAudio'),
+    priority: parseInt(formVal('mPriority'), 10) || 10,
+    featured: document.getElementById('mFeatured').checked,
+    rating: parseFloat(formVal('mRating')) || 0,
+    votes: formVal('mVotes'),
+    runtime: formVal('mRuntime'),
+    genre: formVal('mGenre'),
+    synopsis: formVal('mSynopsis'),
+    poster: formVal('mPoster'),
+    backdrop: formVal('mBackdrop'),
+    embed: embed,
+    sources: sources,
+    download: dl,
+    cast: cast,
+    crew: {
+      director: formVal('mDirector'),
+      producer: formVal('mProducer'),
+      music: formVal('mMusic')
+    },
+    tags: tags
+  };
+
+  if(isEdit){
+    for(var i=0;i<list.length;i++){
+      if(list[i].slug === state.editingSlug){ list[i] = movie; break; }
+    }
+  } else {
+    list.unshift(movie);
+    reassignPriorities(list);
+  }
+
+  DataManager.saveAll(list);
+  refreshMovies();
+  state.editingSlug = null;
+  switchAdminTab('list');
+  toast(isEdit ? 'Saved' : 'Movie added');
+}
+
+function moveMovie(slug, dir){
+  var list = DataManager.getAll();
+  var idx = -1;
+  for(var i=0;i<list.length;i++) if(list[i].slug === slug) idx = i;
+  if(idx === -1) return;
+  var ni = dir === 'top' ? 0 : idx + (dir === 'up' ? -1 : 1);
+  if(ni < 0 || ni >= list.length || ni === idx) return;
+  var item = list.splice(idx, 1)[0];
+  list.splice(ni, 0, item);
+  reassignPriorities(list);
+  DataManager.saveAll(list);
+  refreshMovies();
+  renderAdminTab('list');
+  toast('Order updated');
 }
 
 /* ============================================================
@@ -2492,7 +2951,7 @@ function initSettingsUI(){
   }
   var clear = $('#clearData');
   if(clear) clear.addEventListener('click', function(){
-    [K.recent, K.watch, K.theme, K.autoplay, K.showControls, K.rememberZoom, K.autoHide, K.customMovies].forEach(store.del);
+    [K.recent, K.watch, K.theme, K.autoplay, K.showControls, K.rememberZoom, K.autoHide, K.customMovies, K.downloads].forEach(store.del);
     toast('All data cleared');
     setTimeout(function(){ location.reload(); }, 600);
   });
@@ -2502,6 +2961,37 @@ function initSettingsUI(){
    18. GLOBAL EVENTS
    ============================================================ */
 document.addEventListener('click', function(e){
+  var dlBtn = e.target.closest('.dl-btn[data-dl-slug]');
+  if(dlBtn){
+    e.preventDefault();
+    startDownload(dlBtn);
+    return;
+  }
+
+  var moveBtn = e.target.closest('[data-move]');
+  if(moveBtn){
+    moveMovie(moveBtn.dataset.slug, moveBtn.dataset.move);
+    return;
+  }
+
+  var editBtn = e.target.closest('[data-edit]');
+  if(editBtn){
+    state.editingSlug = editBtn.dataset.edit;
+    switchAdminTab('add');
+    return;
+  }
+
+  var delBtn = e.target.closest('[data-del]');
+  if(delBtn){
+    if(confirm('Delete ' + delBtn.dataset.del + '?')){
+      DataManager.remove(delBtn.dataset.del);
+      refreshMovies();
+      renderAdminTab('list');
+      toast('Deleted');
+    }
+    return;
+  }
+
   var sw = e.target.closest('.theme-swatch');
   if(sw){
     applyTheme(sw.dataset.theme);
@@ -2530,15 +3020,16 @@ document.addEventListener('click', function(e){
 
   var overlay = e.target.closest('.modal-overlay');
   if(overlay && e.target === overlay){
+    if(overlay.id === 'adminAuth'){ overlay.remove(); return; }
     overlay.classList.remove('open');
     return;
   }
 
   var atab = e.target.closest('.admin-tab');
   if(atab){
-    $$('.admin-tab').forEach(function(t){ t.classList.remove('active'); });
-    atab.classList.add('active');
-    renderAdminTab(atab.dataset.tab);
+    var tabName = atab.dataset.tab;
+    if(tabName === 'add') state.editingSlug = null;
+    switchAdminTab(tabName);
   }
 });
 
@@ -2550,7 +3041,6 @@ if(openSettingsBtn) openSettingsBtn.addEventListener('click', function(){
 
 var openAdminBtn = $('#openAdmin');
 if(openAdminBtn) openAdminBtn.addEventListener('click', function(){
-  closeDrawer();
   openAdminModal();
 });
 
